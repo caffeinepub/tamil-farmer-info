@@ -1,0 +1,116 @@
+@import url("https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@400;600;700;800&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face {
+  font-family: "GeneralSans";
+  src: url("/assets/fonts/GeneralSans.woff2") format("woff2");
+  font-weight: 200 700;
+  font-display: swap;
+}
+
+@layer base {
+  :root {
+    --radius: 0.75rem;
+
+    /* Green agriculture theme */
+    --background: 0.97 0.008 140;
+    --foreground: 0.18 0.04 150;
+
+    --card: 1 0 0;
+    --card-foreground: 0.18 0.04 150;
+
+    --popover: 1 0 0;
+    --popover-foreground: 0.18 0.04 150;
+
+    /* Primary: deep green #1F6B3A */
+    --primary: 0.41 0.12 148;
+    --primary-foreground: 1 0 0;
+
+    /* Secondary: light green */
+    --secondary: 0.94 0.05 145;
+    --secondary-foreground: 0.35 0.1 148;
+
+    --muted: 0.95 0.015 140;
+    --muted-foreground: 0.5 0.04 145;
+
+    --accent: 0.9 0.07 145;
+    --accent-foreground: 0.3 0.1 148;
+
+    --destructive: 0.577 0.245 27.325;
+    --destructive-foreground: 0.985 0 0;
+
+    --border: 0.9 0.02 140;
+    --input: 0.88 0.03 140;
+    --ring: 0.41 0.12 148;
+
+    /* Hero dark green #0F3B1F */
+    --hero-green: 0.25 0.09 148;
+
+    /* Nav pill green */
+    --nav-pill-bg: 0.92 0.07 145;
+    --nav-pill-text: 0.38 0.12 148;
+
+    --chart-1: 0.646 0.222 41.116;
+    --chart-2: 0.6 0.118 184.704;
+    --chart-3: 0.398 0.07 227.392;
+    --chart-4: 0.828 0.189 84.429;
+    --chart-5: 0.769 0.188 70.08;
+
+    --sidebar: 0.985 0 0;
+    --sidebar-foreground: 0.145 0 0;
+    --sidebar-primary: 0.205 0 0;
+    --sidebar-primary-foreground: 0.985 0 0;
+    --sidebar-accent: 0.97 0 0;
+    --sidebar-accent-foreground: 0.205 0 0;
+    --sidebar-border: 0.922 0 0;
+    --sidebar-ring: 0.708 0 0;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: "Noto Sans Tamil", "GeneralSans", sans-serif;
+  }
+}
+
+/* Tamil font override for all text */
+.tamil-font {
+  font-family: "Noto Sans Tamil", sans-serif;
+}
+
+/* Hero gradient overlay */
+.hero-overlay {
+  background: linear-gradient(
+    to right,
+    oklch(0.2 0.09 148 / 0.85) 0%,
+    oklch(0.2 0.09 148 / 0.65) 60%,
+    oklch(0.2 0.09 148 / 0.3) 100%
+  );
+}
+
+/* Crop card hover effect */
+.crop-card {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.crop-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.12);
+}
+
+/* Weather forecast day tile */
+.forecast-tile {
+  transition: background 0.15s ease;
+}
+.forecast-tile:hover {
+  background: oklch(0.94 0.05 145);
+}
